@@ -624,7 +624,7 @@
   fogoFinal();
   criarAno();
   function ler(ficheiro) {
-    return fetch(ficheiro).then(function (r) {
+    return fetch(ficheiro, { cache: 'no-cache' }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     });
