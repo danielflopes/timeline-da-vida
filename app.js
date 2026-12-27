@@ -87,17 +87,18 @@
     c.appendChild(quando);
     if (ev.local) c.appendChild(el('p', 'local', ev.local));
     if (ev.texto) c.appendChild(el('p', 'texto', ev.texto));
-    if (typeof ev.foto === 'string' && ev.foto.indexOf('data:image/') === 0) {
+    (Array.isArray(ev.fotos) ? ev.fotos : []).forEach(function (f) {
+      if (!f || String(f.src).indexOf('data:image/') !== 0) return;
       var moldura = el('figure', 'foto'), img = el('img');
       img.alt = 'Fotografia: ' + String(ev.titulo || '');
-      if (ev.fotoLargura > 0 && ev.fotoAltura > 0) { img.width = ev.fotoLargura; img.height = ev.fotoAltura; }
-      img.src = ev.foto;
+      if (f.largura > 0 && f.altura > 0) { img.width = f.largura; img.height = f.altura; }
+      img.src = f.src;
       moldura.appendChild(img);
       c.appendChild(moldura);
       // volta a medir o rastilho quando a imagem estiver pronta
       if (img.decode) img.decode().then(remedir, remedir);
       else img.addEventListener('load', remedir);
-    }
+    });
     if (ev.privado) c.appendChild(el('p', 'privado', 'Só para mim'));
     papel.appendChild(sombra);
     papel.appendChild(folha);
