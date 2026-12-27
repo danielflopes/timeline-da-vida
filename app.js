@@ -6,6 +6,7 @@
   var MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho',
     'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
   var CATEGORIAS = ['viagens', 'casa', 'pessoas', 'escola', 'trabalho'];
+  var ICONES = ['copo', 'folha'];
   var CHAOS = ['#12404a', '#8f1d2c', '#20357f', '#5c1846', '#a8321a'];
 
   function $(id) { return document.getElementById(id); }
@@ -74,7 +75,9 @@
     sombra.setAttribute('aria-hidden', 'true');
     folha.setAttribute('aria-hidden', 'true');
     var c = el('div', 'conteudo');
-    var arte = $('il-' + cat).content.firstElementChild.cloneNode(true);
+    // "icone" troca só a ilustração; um valor desconhecido fica com a da categoria
+    var icone = ICONES.indexOf(ev.icone) >= 0 ? ev.icone : cat;
+    var arte = $('il-' + icone).content.firstElementChild.cloneNode(true);
     c.appendChild(arte);
     var h2 = el('h2');
     // as palavras com hífen não se partem a meio
