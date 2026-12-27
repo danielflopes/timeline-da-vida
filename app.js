@@ -6,7 +6,7 @@
   var MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho',
     'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
   var CATEGORIAS = ['viagens', 'casa', 'pessoas', 'escola', 'trabalho'];
-  var ICONES = ['copo', 'folha'];
+  var ICONES = ['copo', 'folha', 'arcoiris'];
   var CHAOS = ['#12404a', '#8f1d2c', '#20357f', '#5c1846', '#a8321a'];
 
   function $(id) { return document.getElementById(id); }
